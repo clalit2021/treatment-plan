@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תוכנית טיפול אישית — Beauty Spot Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#faf7f2;
+  --card:#ffffff;
+  --text:#1e1a16;
+  --text2:#7a6e62;
+  --text3:#a69a8e;
+  --gold:#b08545;
+  --gold-l:#d4b87a;
+  --gold-bg:rgba(176,133,69,0.07);
+  --gold-border:rgba(176,133,69,0.18);
+  --rose:#b86b70;
+  --rose-bg:rgba(184,107,112,0.07);
+  --sage:#5e8e6e;
+  --sage-bg:rgba(94,142,110,0.07);
+  --teal:#5a8a96;
+  --teal-bg:rgba(90,138,150,0.07);
+  --border:#ebe4da;
+  --sh:0 1px 3px rgba(0,0,0,0.03), 0 8px 30px rgba(30,26,22,0.05);
+  --sh2:0 2px 4px rgba(0,0,0,0.02), 0 12px 40px rgba(30,26,22,0.08);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',sans-serif;font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ——— ANIMATIONS ——— */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+.anim{opacity:0;animation:fadeUp .7s ease forwards;}
+.anim.d1{animation-delay:.1s}.anim.d2{animation-delay:.2s}.anim.d3{animation-delay:.3s}
+.anim.d4{animation-delay:.4s}.anim.d5{animation-delay:.5s}.anim.d6{animation-delay:.6s}
+
+/* ——— HERO ——— */
+.hero{
+  position:relative;padding:56px 24px 48px;text-align:center;
+  background:#1e1a16;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(176,133,69,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(176,133,69,0.06) 0%, transparent 50%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold-l), transparent);
+  opacity:0.4;
+}
+.hero-badge{
+  position:relative;display:inline-block;
+  font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold-l);padding:6px 20px;
+  border:1px solid rgba(212,184,122,0.2);border-radius:30px;
+  margin-bottom:22px;
+}
+.hero h1{
+  position:relative;
+  font-family:'Frank Ruhl Libre',serif;font-size:clamp(28px,6.5vw,42px);
+  font-weight:700;color:#fff;letter-spacing:-0.5px;line-height:1.3;
+  margin-bottom:10px;
+}
+.hero .sub{
+  position:relative;font-size:15px;font-weight:300;
+  color:rgba(255,255,255,0.45);max-width:400px;margin:0 auto;
+}
+.hero-line{
+  position:relative;display:block;width:36px;height:1px;
+  background:var(--gold);margin:16px auto 0;opacity:0.5;
+}
+
+/* ——— LAYOUT ——— */
+.wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+
+/* ——— INTRO CARD ——— */
+.intro-card{
+  position:relative;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 26px;margin:-20px 18px 0;
+  box-shadow:var(--sh2);z-index:2;
+}
+.intro-card p{font-size:14.5px;color:var(--text2);line-height:1.85;}
+
+/* ——— SECTION ——— */
+.sec{padding:38px 0 6px;}
+.sec-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:4px;
+}
+.sec-title{
+  font-family:'Frank Ruhl Libre',serif;font-size:clamp(22px,5vw,28px);
+  font-weight:700;color:var(--text);line-height:1.3;
+}
+.sec-desc{font-size:14px;color:var(--text2);margin-top:8px;}
+
+/* ——— PROBLEM CARDS ——— */
+.prob{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:0;margin:12px 0;box-shadow:var(--sh);overflow:hidden;
+  cursor:pointer;transition:box-shadow .3s, border-color .3s;
+}
+.prob:hover{box-shadow:var(--sh2);border-color:#d8cfc2;}
+.prob-top{
+  display:flex;align-items:center;gap:14px;padding:20px 22px;
+}
+.prob-n{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Frank Ruhl Libre',serif;font-size:16px;font-weight:700;
+  background:var(--gold-bg);color:var(--gold);
+  border:1.5px solid var(--gold-border);
+}
+.prob-label{font-size:16px;font-weight:600;color:var(--text);flex:1;}
+.prob-arrow{
+  width:20px;height:20px;flex-shrink:0;
+  transition:transform .3s;color:var(--text3);
+}
+.prob.open .prob-arrow{transform:rotate(180deg);}
+.prob-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease, padding .3s;
+}
+.prob.open .prob-body{max-height:300px;padding:0 22px 20px;}
+.prob-text{font-size:13.5px;color:var(--text2);line-height:1.8;border-top:1px solid var(--border);padding-top:14px;}
+
+/* ——— SOLUTION/TREATMENT CARDS ——— */
+.tx{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  margin:14px 0;box-shadow:var(--sh);overflow:hidden;
+  transition:box-shadow .3s;
+}
+.tx:hover{box-shadow:var(--sh2);}
+.tx-head{
+  padding:20px 22px 16px;display:flex;gap:14px;align-items:flex-start;
+}
+.tx-icon{
+  width:48px;height:48px;border-radius:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.tx-icon.gold{background:var(--gold-bg);}
+.tx-icon.rose{background:var(--rose-bg);}
+.tx-icon.sage{background:var(--sage-bg);}
+.tx-icon.teal{background:var(--teal-bg);}
+.tx-head-text{flex:1;}
+.tx-name{font-size:16px;font-weight:700;color:var(--text);}
+.tx-sub{font-size:11.5px;color:var(--text3);margin-top:2px;font-weight:500;}
+.tx-body{padding:0 22px 20px;font-size:13.5px;color:var(--text2);line-height:1.8;}
+.tx-body strong{color:var(--text);font-weight:600;}
+.tx-body p{margin-bottom:10px;}
+.tx-body p:last-child{margin-bottom:0;}
+
+/* TARGETS ROW */
+.targets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.tg{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;
+}
+.tg.gold{background:var(--gold-bg);color:var(--gold);}
+.tg.sage{background:var(--sage-bg);color:var(--sage);}
+.tg.rose{background:var(--rose-bg);color:var(--rose);}
+.tg.teal{background:var(--teal-bg);color:var(--teal);}
+
+/* CONNECTS: problem → treatment */
+.connects{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;padding-top:12px;
+  border-top:1px solid var(--border);
+}
+.connects-label{font-size:10px;color:var(--text3);font-weight:600;letter-spacing:1px;width:100%;margin-bottom:2px;}
+
+/* ——— TIMELINE ——— */
+.tl{margin:24px 0;position:relative;}
+.tl::before{
+  content:'';position:absolute;top:24px;bottom:24px;
+  right:23px;width:2px;background:var(--border);border-radius:2px;
+}
+.tl-step{display:flex;gap:18px;padding:18px 0;position:relative;}
+.tl-dot{
+  width:48px;height:48px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;position:relative;z-index:1;
+}
+.tl-dot.s1{background:linear-gradient(135deg,#f5ead8,#eddcc2);color:var(--gold);border:2px solid var(--gold-l);}
+.tl-dot.s2{background:linear-gradient(135deg,#ddeee3,#cde6d5);color:var(--sage);border:2px solid #9cc5a8;}
+.tl-info{flex:1;}
+.tl-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.tl-desc{font-size:13px;color:var(--text2);line-height:1.7;}
+.tl-gap{
+  display:inline-block;margin-top:10px;padding:5px 14px;
+  background:var(--gold-bg);border-radius:8px;
+  font-size:11px;font-weight:600;color:var(--gold);
+}
+
+/* ——— RESULTS ——— */
+.results{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;margin:16px 0;box-shadow:var(--sh);
+}
+.res-row{
+  padding:18px 24px;display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid var(--border);
+}
+.res-row:last-child{border:none;}
+.res-time{
+  width:64px;flex-shrink:0;text-align:center;
+  font-family:'Frank Ruhl Libre',serif;font-size:14px;font-weight:700;
+  color:var(--gold);
+}
+.res-text{font-size:13.5px;color:var(--text2);flex:1;}
+.res-text strong{color:var(--text);}
+
+/* ——— AFTERCARE GRID ——— */
+.care{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;}
+@media(max-width:480px){.care{grid-template-columns:1fr;}}
+.care-item{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;box-shadow:var(--sh);
+}
+.care-icon{font-size:22px;margin-bottom:8px;}
+.care-item strong{display:block;font-size:13px;color:var(--text);margin-bottom:3px;}
+.care-item span{font-size:12.5px;color:var(--text2);line-height:1.6;}
+
+/* ——— NOTE ——— */
+.note{
+  text-align:center;padding:22px 24px;margin:24px 0;
+  background:var(--gold-bg);border:1px solid var(--gold-border);
+  border-radius:var(--r);
+}
+.note strong{color:var(--gold);font-size:14px;}
+.note p{font-size:13px;color:var(--text2);margin-top:4px;}
+
+/* ——— FOOTER ——— */
+.foot{
+  background:#1e1a16;padding:36px 24px;text-align:center;margin-top:44px;
+  position:relative;
+}
+.foot::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold-l), transparent);
+  opacity:0.3;
+}
+.foot-brand{
+  font-family:'Frank Ruhl Libre',serif;font-size:11px;font-weight:500;
+  letter-spacing:4px;text-transform:uppercase;color:var(--gold-l);
+  margin-bottom:12px;
+}
+.foot p{font-size:12px;color:rgba(255,255,255,0.3);line-height:1.8;}
+.foot a{color:var(--gold-l);text-decoration:none;}
+.foot a:hover{text-decoration:underline;}
+
+/* ——— CTA BUTTON ——— */
+.cta-wrap{text-align:center;margin:28px 0 8px;}
+.cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 36px;border-radius:50px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold) 0%,#c9a05c 100%);
+  color:#fff;font-family:'Heebo',sans-serif;font-size:15px;font-weight:600;
+  box-shadow:0 4px 20px rgba(176,133,69,0.3);
+  transition:transform .2s, box-shadow .2s;
+  text-decoration:none;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(176,133,69,0.4);}
+.cta:active{transform:scale(0.98);}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-badge anim d1">Beauty Spot Clinic</div>
+  <h1 class="anim d2">תוכנית טיפול אישית</h1>
+  <p class="sub anim d3">חידוש והצערת קו הלסת, הצוואר והסנטר</p>
+  <span class="hero-line anim d4"></span>
+</header>
+
+<div class="wrap">
+
+<!-- ===== INTRO ===== -->
+<div class="intro-card anim d3">
+  <p>
+    היי 😊<br>
+    כמו שדיברנו, הכנתי לך את התוכנית המלאה שתאמנו.
+    בחרתי שילוב של טיפולים שביחד ייתנו לך בדיוק את מה שרצית — קו לסת חד, צוואר מתוח ומראה רענן — הכל בלי ניתוח ובלי השבתה ארוכה.
+    הנה הפירוט 👇
+  </p>
+</div>
+
+<!-- ===== DIAGNOSIS ===== -->
+<div class="sec anim d4">
+  <div class="sec-eyebrow">מה קורה</div>
+  <div class="sec-title">הדברים שנטפל בהם</div>
+  <div class="sec-desc">לחצי על כל סעיף לפירוט 👆</div>
+</div>
+
+<div class="prob anim d4" onclick="this.classList.toggle('open')">
+  <div class="prob-top">
+    <div class="prob-n">1</div>
+    <div class="prob-label">אובדן חדות קו הלסת</div>
+    <svg class="prob-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+  <div class="prob-body">
+    <div class="prob-text">
+      את יודעת את הרגע שמרגישים שהפנים קצת "נפלו"? זה בגלל שהשומן באזור הלחיים יורד עם הזמן כלפי מטה ויוצר כבדות לאורך קו הלסת. התוצאה — קו לסת שכבר לא חד כמו שהיה, ומראה עייף יותר בחלק התחתון של הפנים.
+    </div>
+  </div>
+</div>
+
+<div class="prob anim d5" onclick="this.classList.toggle('open')">
+  <div class="prob-top">
+    <div class="prob-n">2</div>
+    <div class="prob-label">רפיון עור הצוואר</div>
+    <svg class="prob-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+  <div class="prob-body">
+    <div class="prob-text">
+      העור בצוואר נהיה פחות מתוח ופחות צמוד. אפשר לראות את זה ברצועות אנכיות שמופיעות (אלה השרירים שמתחת) ובעור שפשוט לא "מחזיק" כמו פעם. זה מה שמפריע לפרופיל חלק ונקי.
+    </div>
+  </div>
+</div>
+
+<div class="prob anim d5" onclick="this.classList.toggle('open')">
+  <div class="prob-top">
+    <div class="prob-n">3</div>
+    <div class="prob-label">מלאות מתחת לסנטר</div>
+    <svg class="prob-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+  <div class="prob-body">
+    <div class="prob-text">
+      יש הצטברות של רקמה מתחת לסנטר שמטשטשת את הזווית בין הסנטר לצוואר. זה מה שנותן את התחושה של "סנטר כפול" — שילוב של שומן קל ועור רפוי שביחד מסתירים את המתאר החד.
+    </div>
+  </div>
+</div>
+
+<div class="prob anim d6" onclick="this.classList.toggle('open')">
+  <div class="prob-top">
+    <div class="prob-n">4</div>
+    <div class="prob-label">חוסר נפח ותמיכה בסנטר ובלסת</div>
+    <svg class="prob-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+  <div class="prob-body">
+    <div class="prob-text">
+      אזור הסנטר והלסת איבדו קצת מהנפח הטבעי שלהם. כשחסרה תמיכה מבנית — הכל "יורד" יותר בקלות. זה כמו בניין שצריך חיזוק יסודות.
+    </div>
+  </div>
+</div>
+
+<!-- ===== TREATMENT PLAN ===== -->
+<div class="sec">
+  <div class="sec-eyebrow">תוכנית טיפול</div>
+  <div class="sec-title">הפתרון</div>
+  <div class="sec-desc">שלושה טיפולים משלימים, מחולקים לשני מפגשים</div>
+</div>
+
+<!-- TX 1: FILLER -->
+<div class="tx anim d2">
+  <div class="tx-head">
+    <div class="tx-icon gold">💉</div>
+    <div class="tx-head-text">
+      <div class="tx-name">פילר — בנייה וחידוד</div>
+      <div class="tx-sub">4 מזרקים · מפגש ראשון</div>
+    </div>
+  </div>
+  <div class="tx-body">
+    <p>
+      <strong>מה עושים:</strong> מזריקים חומרי מילוי בנקודות מדויקות שיחזירו לפנים את המבנה והחדות. כל חומר נבחר בהתאמה מושלמת לאזור שלו — ככה מקבלים תוצאה טבעית ומדויקת.
+    </p>
+    <p>
+      <strong>לאן בדיוק:</strong><br>
+      🔹 קו הלסת — 2 מזרקי נאוביה אינטנס (אחד לכל צד) לחדות ולהגדרה<br>
+      🔹 השקע ליד הלסת — מזרק נאוביה LV למילוי עדין וטבעי<br>
+      🔹 קצה הסנטר — מזרק רדיאס להקרנה חזקה ויציבה
+    </p>
+    <p>
+      <strong>סה"כ: 4 מזרקים</strong> (2 נאוביה אינטנס + 1 נאוביה LV + 1 רדיאס)
+    </p>
+    <p>
+      <strong>תוצאה:</strong> מיידית! קו לסת חד, סנטר מוגדר ובולט, מעבר חלק לאורך הלסת. נמשך 12–18 חודשים.
+    </p>
+    <div class="connects">
+      <div class="connects-label">מטפל בבעיות:</div>
+      <span class="tg gold">1 — חדות לסת</span>
+      <span class="tg gold">4 — נפח ותמיכה</span>
+    </div>
+  </div>
+</div>
+
+<!-- TX 2: DYSPORT -->
+<div class="tx anim d3">
+  <div class="tx-head">
+    <div class="tx-icon rose">✨</div>
+    <div class="tx-head-text">
+      <div class="tx-name">דיספורט (בוטוקס) — הרפיה וחידוד</div>
+      <div class="tx-sub">150–200 יחידות · מפגש ראשון</div>
+    </div>
+  </div>
+  <div class="tx-body">
+    <p>
+      <strong>מה עושים:</strong> הזרקות קטנטנות של דיספורט לאורך הצוואר וקו הלסת (טכניקה שנקראת "נפרטיטי" — כמו המלכה המצרית עם הצוואר המושלם 😉). הדיספורט מרפה את השרירים שמושכים את הפנים כלפי מטה, ובתגובה — הכל עולה ונראה יותר מתוח.
+    </p>
+    <p>
+      <strong>לאן בדיוק:</strong><br>
+      🔹 לאורך קו הלסת — 5–6 נקודות בכל צד (כ-100–120 יחידות)<br>
+      🔹 רצועות הצוואר — 4–6 נקודות בכל רצועה (כ-60–80 יחידות)
+    </p>
+    <p>
+      <strong>סה"כ: 150–200 יחידות דיספורט</strong>
+    </p>
+    <p>
+      <strong>תוצאה:</strong> הצוואר נחלק ונראה חלק, קו הלסת מתחדד. מתחיל לפעול תוך שבוע, נמשך 4–5 חודשים.
+    </p>
+    <div class="connects">
+      <div class="connects-label">מטפל בבעיות:</div>
+      <span class="tg rose">2 — רצועות הצוואר</span>
+      <span class="tg rose">1 — חידוד לסת</span>
+    </div>
+  </div>
+</div>
+
+<!-- TX 3: THREADS -->
+<div class="tx anim d4">
+  <div class="tx-head">
+    <div class="tx-icon sage">🧵</div>
+    <div class="tx-head-text">
+      <div class="tx-name">חוטי הרמה — הרמה ומתיחה</div>
+      <div class="tx-sub">חוטים נספגים מתקדמים · מפגש שני</div>
+    </div>
+  </div>
+  <div class="tx-body">
+    <p>
+      <strong>מה עושים:</strong> מניחים חוטים רפואיים דקיקים מתחת לעור. החוטים עושים שני דברים — קודם כל הם ממש מרימים את הרקמה למקום, ובנוסף הם "מזמינים" את הגוף לייצר קולגן חדש סביבם. ככה העור מתהדק מבפנים ומשתפר עם הזמן.
+    </p>
+    <p>
+      הפילרים שהזרקנו במפגש הראשון בנו מחדש את המבנה והנפח — עכשיו החוטים משלימים את העבודה ומרימים את העור שצנח חזרה למקומו. ביחד זה נותן תוצאה שאף אחד מהם לבד לא יכול להשיג 💪
+    </p>
+    <p>
+      אנחנו נשתמש בכמה סוגים, כל אחד מותאם לאזור שלו:
+    </p>
+    <p>
+      🔹 <strong>ללסת</strong> — חוטי עיגון שמרימים את הרקמה שצנחה מעל קו הלסת
+    </p>
+    <p>
+      🔹 <strong>לצוואר</strong> — חוטים גמישים שיוצרים "ערסל" תומך ומחזירים מתיחות
+    </p>
+    <p>
+      🔹 <strong>מתחת לסנטר</strong> — חוטים ייעודיים שמהדקים ומחדדים את הזווית
+    </p>
+    <p>
+      <strong>תוצאה:</strong> הרמה שרואים מיד! והיא רק משתפרת לאורך 3–6 חודשים ונמשכת שנה עד שנתיים.
+    </p>
+    <div class="connects">
+      <div class="connects-label">מטפל בבעיות:</div>
+      <span class="tg sage">1 — הרמת לסת</span>
+      <span class="tg sage">2 — הידוק צוואר</span>
+      <span class="tg sage">3 — סנטר כפול</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TIMELINE ===== -->
+<div class="sec">
+  <div class="sec-eyebrow">לוח זמנים</div>
+  <div class="sec-title">שני מפגשים בלבד</div>
+</div>
+
+<div class="tl">
+  <div class="tl-step anim d2">
+    <div class="tl-dot s1">1</div>
+    <div class="tl-info">
+      <div class="tl-title">מפגש ראשון — בנייה ותמיכה</div>
+      <div class="tl-desc">
+        🔹 נאוביה אינטנס × 2 (קו הלסת)<br>
+        🔹 נאוביה LV × 1 (שקע לפני הלסת)<br>
+        🔹 רדיאס × 1 (הקרנת סנטר)<br>
+        🔹 דיספורט 150–200 יחידות (צוואר + קו לסת)<br>
+        <strong>משך:</strong> כ-45 דקות · חוזרת הביתה מיד אחרי 😊
+      </div>
+      <span class="tl-gap">⏳ הפסקה של 6–8 שבועות בין המפגשים</span>
+    </div>
+  </div>
+
+  <div class="tl-step anim d3">
+    <div class="tl-dot s2">2</div>
+    <div class="tl-info">
+      <div class="tl-title">מפגש שני — חוטי הרמה</div>
+      <div class="tl-desc">
+        חוטי הרמה ללסת, צוואר ומתחת לסנטר. הכל בהרדמה מקומית.<br>
+        <strong>משך:</strong> כ-60 דקות · כדאי לקחת יום חופש אחרי, אבל זה הכל.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXPECTED RESULTS ===== -->
+<div class="sec">
+  <div class="sec-eyebrow">מה לצפות</div>
+  <div class="sec-title">איך זה ייראה</div>
+</div>
+
+<div class="results anim d2">
+  <div class="res-row">
+    <div class="res-time">מיידי</div>
+    <div class="res-text"><strong>קו לסת חד יותר</strong>, סנטר מוגדר, מתאר פנים מחוזק</div>
+  </div>
+  <div class="res-row">
+    <div class="res-time">1–3<br><span style="font-size:10px;font-weight:400;color:var(--text3)">חודשים</span></div>
+    <div class="res-text"><strong>שיפור מתמשך</strong> — הקולגן נבנה, העור מתהדק, הצוואר מתחדד</div>
+  </div>
+  <div class="res-row">
+    <div class="res-time">3–6<br><span style="font-size:10px;font-weight:400;color:var(--text3)">חודשים</span></div>
+    <div class="res-text"><strong>שיא התוצאה</strong> — מראה טבעי, צעיר ורענן ללא מראה "מתוח"</div>
+  </div>
+  <div class="res-row">
+    <div class="res-time">12–24<br><span style="font-size:10px;font-weight:400;color:var(--text3)">חודשים</span></div>
+    <div class="res-text">משך התוצאה המצטבר — בהתאם לסוג העור ואורח החיים</div>
+  </div>
+</div>
+
+<!-- ===== AFTERCARE ===== -->
+<div class="sec">
+  <div class="sec-eyebrow">חשוב לדעת</div>
+  <div class="sec-title">טיפים לאחרי</div>
+</div>
+
+<div class="care anim d2">
+  <div class="care-item">
+    <div class="care-icon">🗓</div>
+    <strong>שבוע ראשון</strong>
+    <span>להימנע מפתיחת פה רחבה, לעיסה מוגזמת ושינה על הפנים</span>
+  </div>
+  <div class="care-item">
+    <div class="care-icon">🧴</div>
+    <strong>חודש ראשון</strong>
+    <span>ללא עיסוי פנים, טיפולי פנים או מגע חזק באזור הטיפול</span>
+  </div>
+  <div class="care-item">
+    <div class="care-icon">☀️</div>
+    <strong>הגנה מהשמש</strong>
+    <span>קרם הגנה SPF50 מדי יום, כובע בחוץ</span>
+  </div>
+  <div class="care-item">
+    <div class="care-icon">💊</div>
+    <strong>נפיחות</strong>
+    <span>נפיחות קלה ב-3–5 ימים הראשונים — תופעה נורמלית וחולפת</span>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap anim d4">
+  <a class="cta" href="tel:+972000000000">📞 לקביעת תור</a>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot">
+  <div class="foot-brand">Beauty Spot Clinic</div>
+  <p>
+    ד״ר אבראהים — רפואה אסתטית<br>
+    ירושלים<br><br>
+    אם יש שאלות — אני תמיד כאן 🤍
+  </p>
+</footer>
+
+<script>
+// Auto-open first problem on load
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('.prob')?.classList.add('open');
+});
+</script>
+</body>
+</html>
